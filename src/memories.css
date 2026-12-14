@@ -1,0 +1,86 @@
+.memories, .photo-viewer {
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: none;
+  color: var(--ink);
+  background: radial-gradient(ellipse at center, #fffaf6, #ffedf2 80%);
+}
+.memories[open], .photo-viewer[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  animation: entry-in .32s ease-out;
+}
+.memories header {
+  position: relative;
+  padding: 20px 0;
+  text-align: center;
+}
+.memories h2 { margin: 0; font: 600 clamp(26px, 5vw, 38px)/1.25 var(--serif); }
+.memories em, .memories svg { color: var(--rose); }
+.memories button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 40px;
+  color: var(--rose);
+  font-weight: 600;
+}
+.memories header button, .close-photo {
+  position: absolute;
+  top: 50%;
+  left: 4vw;
+  transform: translateY(-50%);
+}
+.memories header .music-toggle { left: auto; right: 4vw; bottom: auto; }
+.memories button:hover { background: #f9dce5; }
+.photo-sphere { position: relative; display: grid; place-items: center; overflow: hidden; }
+.photo-sphere:focus-visible { outline: 2px solid var(--rose); outline-offset: -3px; }
+.photo-sphere canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+}
+.photo-sphere canvas:active { cursor: grabbing; }
+.photo-sphere::after {
+  content: "Swipe to rotate · Tap the center photo to enlarge";
+  position: absolute;
+  bottom: 16px;
+  max-width: 90%;
+  padding: 9px 15px;
+  border-radius: 20px;
+  background: #fff8f9ed;
+  color: #744151;
+  font-size: 13px;
+  text-align: center;
+  pointer-events: none;
+}
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(150px, 42vw), 1fr));
+  gap: 12px;
+  padding: 12px 4vw 32px;
+  overflow: auto;
+}
+.photo-grid img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 14px; }
+.photo-viewer[open] {
+  grid-template-rows: minmax(0, 1fr) auto;
+  padding: 64px 4vw 18px;
+  gap: 12px;
+}
+.photo-viewer img { width: 100%; height: 100%; object-fit: contain; }
+.photo-viewer nav { display: flex; align-items: center; justify-content: center; gap: 18px; }
+.photo-viewer nav span { min-width: 62px; text-align: center; }
+.photo-viewer button { background: #fff9fa; }
+.close-photo { top: 32px; right: 4vw; left: auto; }
+@media (max-width: 680px) {
+  .memories header button span { display: none; }
+}
